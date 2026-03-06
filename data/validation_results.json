@@ -1,0 +1,300 @@
+{
+  "summary": {
+    "tested": 50,
+    "geocode_failed": 9,
+    "jurisdiction_match": 10,
+    "jurisdiction_mismatch": 4,
+    "jurisdiction_state_fallback": 27,
+    "irc_match": 15,
+    "irc_mismatch": 26,
+    "iecc_match": 10,
+    "iecc_mismatch": 31,
+    "ice_match": 37,
+    "ice_mismatch": 2,
+    "drip_match": 41,
+    "drip_mismatch": 0,
+    "valley_match": 41,
+    "valley_mismatch": 0,
+    "underlay_match": 41,
+    "underlay_mismatch": 0,
+    "cricket_match": 40,
+    "cricket_mismatch": 0,
+    "climate_match": 14,
+    "climate_mismatch": 0
+  },
+  "mismatches": [
+    {
+      "address": "3470 N Greg Dr Prescott TOWN OF PRESCOTT VALLEY SPECIFICATIONS 2018 IRC 2006 IECC",
+      "filename": "1000403219-everhert_codereport.pdf",
+      "fields": [
+        "jur: ours=Yavapai County, theirs=TOWN OF PRESCOTT VALLEY"
+      ]
+    },
+    {
+      "address": "1361 W Center St Chino Valley,",
+      "filename": "1000404618-lealeogata_codereport.pdf",
+      "fields": [
+        "iecc: ours=2018, theirs=2012",
+        "ice_water_shield: ours=False, theirs=True"
+      ]
+    },
+    {
+      "address": "4258 Antelope Ln Show Low, AZ 85901",
+      "filename": "1001162827-clark_codereport.pdf",
+      "fields": [
+        "ice_water_shield: ours=True, theirs=False"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1001179693-regino_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1001195556-lamboropoulos_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "17640 S Oak Dr",
+      "filename": "1002711291-allison_codereport.pdf",
+      "fields": [
+        "iecc: ours=2018, theirs=2006"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1003419976-ryerson_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1004325486-adams_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1004340021-wilson_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1004341057-collins_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1004353312-villa_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1004421338-garciacodereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "8450 E 2nd Pl Tucson AZ 85710",
+      "filename": "1005121437-holguin_codereport.pdf",
+      "fields": [
+        "jur: ours=City of Tucson, theirs=PIMA COUNTY"
+      ]
+    },
+    {
+      "address": "1328 N Richmond Ave Tulsa OK 74115",
+      "filename": "1005856708-laverne_codereport.pdf",
+      "fields": [
+        "iecc: ours=2015, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1005857682-anderson_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1005858874-dzielinski_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "5936 E Lester Dr PIMA COUNTY SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1008769373-sujo_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1008770248-mcmillin_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "10061 E Watson Dr",
+      "filename": "1009544773-castro_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1009546472-torres_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "6822 S Butte Ave Tempe AZ CITY OF TEMPE SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1009548194-korman_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1009586329-sanchez_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "22022 CountrysideDr",
+      "filename": "1009587146-mullins_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1010273024-feliz_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "3209 N Salida Del Sol Chandler, CITY OF CHANDLER UNAVAILABLE SPECIFICATIONS 2021 IRC 2021 IECC",
+      "filename": "1010313914-arneson_codereport.pdf",
+      "fields": [
+        "jur: ours=Maricopa County, theirs=CITY OF CHANDLER",
+        "irc: ours=2018, theirs=2021",
+        "iecc: ours=2018, theirs=2021"
+      ]
+    },
+    {
+      "address": "1240 S Sandusky Ave Tulsa OK 74112",
+      "filename": "1011868393-overly_codereport.pdf",
+      "fields": [
+        "iecc: ours=2015, theirs=2018"
+      ]
+    },
+    {
+      "address": "4385 N Kirkwood Ave Prescott Valley AZ TOWN OF PRESCOTT VALLEY SPECIFICATIONS 2018 IRC 2006 IECC",
+      "filename": "1011869908-keith_codereport.pdf",
+      "fields": [
+        "jur: ours=Yavapai County, theirs=TOWN OF PRESCOTT VALLEY"
+      ]
+    },
+    {
+      "address": "2206 Fall Ln Claremore OK ROGERS COUNTY SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1011873218-wasserman_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1012532988-blederman_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2018 IRC 2018 IECC",
+      "filename": "1012533449-kelly_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "2202 N Rainbow Vista Dr Tucson AZ PIMA COUNTY SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1012564915-farwell_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "5530 N Babbybrook Rd PIMA COUNTY SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1013346612-reicks_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "1032 Barbara Ann Dr Hurst, TX 76053",
+      "filename": "1013985308-richie_codereport.pdf",
+      "fields": [
+        "iecc: ours=2021, theirs=2015"
+      ]
+    },
+    {
+      "address": "5955 S Saddle Ridge Ln PIMA COUNTY SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1014061075-estavillo_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    },
+    {
+      "address": "408 E La Jolla Dr Tempe AZ CITY OF TEMPE SPECIFICATIONS 2018 IRC 2018 IECC",
+      "filename": "1014084261-abbot_codereport.pdf",
+      "fields": [
+        "irc: ours=2021, theirs=2018",
+        "iecc: ours=2021, theirs=2018"
+      ]
+    }
+  ]
+}

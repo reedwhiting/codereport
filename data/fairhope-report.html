@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimScale Building Code Report — 303 S Bayview St, Fairhope, AL 36532</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #f0f2f5; color: #1a1a2e; -webkit-font-smoothing: antialiased; font-size: 13px; line-height: 1.5; }
+  .page { max-width: 880px; margin: 0 auto; background: white; }
+
+  /* ── PAGE 1: SUMMARY ── */
+  .header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 28px 36px; display: flex; justify-content: space-between; align-items: center; }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-mark { width: 44px; height: 44px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: white; }
+  .header h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+  .header .sub { font-size: 12px; color: #94a3b8; font-weight: 500; margin-top: 1px; }
+  .header-right { text-align: right; font-size: 12px; }
+  .header-right .label { color: #94a3b8; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .header-right .val { font-weight: 600; margin-top: 1px; }
+
+  .meta-row { display: grid; grid-template-columns: 1fr 1fr; background: #f8fafc; border-bottom: 2px solid #e2e8f0; }
+  .meta-cell { padding: 16px 36px; }
+  .meta-cell:first-child { border-right: 1px solid #e2e8f0; }
+  .meta-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; margin-bottom: 4px; }
+  .meta-value { font-size: 18px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+  .meta-value.small { font-size: 13px; font-weight: 600; }
+
+  /* Jurisdiction card */
+  .jur-section { padding: 24px 36px; border-bottom: 1px solid #e2e8f0; }
+  .jur-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .jur-name { font-size: 20px; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
+  .jur-details { display: flex; gap: 16px; margin-top: 6px; font-size: 12px; color: #475569; }
+  .badge { display: inline-flex; padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  .badge-green { background: #dcfce7; color: #166534; }
+
+  /* Edition + IECC row */
+  .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #e2e8f0; }
+  .edition-half { padding: 20px 36px; text-align: center; }
+  .edition-half:first-child { border-right: 1px solid #e2e8f0; }
+  .edition-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; margin-bottom: 6px; }
+  .edition-big { font-size: 28px; font-weight: 900; color: #0f172a; letter-spacing: -1px; }
+  .edition-big span { font-size: 16px; font-weight: 700; color: #64748b; }
+
+  /* Summary table */
+  .summary-section { padding: 24px 36px; border-bottom: 1px solid #e2e8f0; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+  .summary-col { }
+  .summary-col:first-child { border-right: 1px solid #e2e8f0; }
+  .summary-col-title { background: #0f172a; color: white; padding: 10px 18px; font-size: 13px; font-weight: 700; text-align: center; }
+  .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .name { font-weight: 600; color: #1e293b; }
+  .summary-row .note { font-size: 10px; color: #94a3b8; font-weight: 500; }
+  .pill { display: inline-flex; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+  .pill-yes { background: #dcfce7; color: #166534; }
+  .pill-no { background: #fee2e2; color: #991b1b; }
+
+  .iecc-row { display: flex; justify-content: space-between; padding: 11px 18px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+  .iecc-row:last-child { border-bottom: none; }
+  .iecc-row .name { font-weight: 600; color: #1e293b; }
+  .iecc-row .val { font-weight: 700; color: #0f172a; text-align: right; }
+
+  /* ── PAGE 2+: CODE DETAILS ── */
+  .detail-header { background: #0f172a; color: white; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+  .detail-header h2 { font-size: 17px; font-weight: 800; }
+  .detail-header .addr { font-size: 12px; color: #94a3b8; }
+
+  .code-block { border-bottom: 1px solid #e2e8f0; }
+  .code-block-header { padding: 20px 36px 12px; }
+  .code-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 10px; }
+  .code-status-badge.status-yes { background: #dcfce7; color: #166534; }
+  .code-status-badge.status-no { background: #fee2e2; color: #991b1b; }
+  .status-icon { font-size: 14px; }
+  .code-confirm { font-size: 12px; font-weight: 700; color: #1e293b; line-height: 1.5; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.2px; }
+  .code-section-ref { font-size: 14px; font-weight: 800; color: #0f172a; }
+  .code-body { padding: 0 36px 24px; }
+  .code-text { font-size: 12px; color: #374151; line-height: 1.7; }
+  .code-extra { font-size: 12px; color: #374151; line-height: 1.7; margin-top: 12px; }
+
+  /* Enforcement block */
+  .enforce-block { padding: 24px 36px; border-bottom: 1px solid #e2e8f0; }
+  .enforce-confirm { font-size: 12px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.2px; margin-bottom: 12px; }
+  .enforce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .enforce-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
+  .enforce-card h4 { font-size: 12px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .enforce-card p { font-size: 11px; color: #475569; line-height: 1.6; }
+
+  /* Footer */
+  .footer { background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 36px; }
+  .footer-disc { font-size: 9px; color: #94a3b8; line-height: 1.6; }
+  .footer-brand { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+  .footer-brand .name { font-size: 15px; font-weight: 800; color: #1e293b; letter-spacing: -0.5px; }
+  .footer-brand .url { font-size: 11px; color: #3b82f6; font-weight: 600; }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; }
+    .code-block { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ PAGE 1: SUMMARY ═══ -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-mark">CS</div>
+      <div>
+        <h1>Building Code Report</h1>
+        <div class="sub">Residential &nbsp;|&nbsp; Steep Slope</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="label">Report Date</div>
+      <div class="val">03/01/2026</div>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-cell">
+      <div class="meta-label">Property Address</div>
+      <div class="meta-value">303 S Bayview St, Fairhope, AL 36532</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-label">Elevation</div>
+      <div class="meta-value">N/A</div>
+    </div>
+  </div>
+
+  <div class="jur-section">
+    <div class="meta-label" style="margin-bottom:10px">Authority Having Jurisdiction</div>
+    <div class="jur-card">
+      <div>
+        <div class="jur-name">City of Fairhope</div>
+        <div class="jur-details">
+          <span>251-928-2136</span>
+          <span>www.fairhopeal.gov</span>
+          
+        </div>
+      </div>
+      <div>
+        <div class="badge badge-green">CODE ENFORCED</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="editions">
+    <div class="edition-half">
+      <div class="edition-title">2015 IRC</div>
+      <div style="font-size:11px; color:#64748b;">International Residential Code</div>
+    </div>
+    <div class="edition-half">
+      <div class="edition-title">2015 IECC</div>
+      <div style="font-size:11px; color:#64748b;">Int'l Energy Conservation Code</div>
+    </div>
+  </div>
+
+  <div class="summary-section">
+    <div class="summary-grid">
+      <div class="summary-col">
+        <div class="summary-col-title">2015 IRC</div>
+        <div class="summary-row">
+          <div class="name">Ice & Water Shield on Eaves</div>
+          <span class="pill pill-no">NO</span>
+        </div>
+        <div class="summary-row">
+          <div class="name">Drip Edge</div>
+          <span class="pill pill-yes">YES</span>
+        </div>
+        <div class="summary-row">
+          <div class="name">Valley Liner</div>
+          <span class="pill pill-yes">YES</span>
+        </div>
+        <div class="summary-row">
+          <div class="name">Underlayment</div>
+          <span class="pill pill-yes">YES</span>
+        </div>
+        <div class="summary-row">
+          <div>
+            <div class="name">Chimney Cricket</div>
+            <div class="note">Unless greater than 30 inches</div>
+          </div>
+          <span class="pill pill-no">NO</span>
+        </div>
+      </div>
+      <div class="summary-col">
+        <div class="summary-col-title">2015 IECC</div>
+        <div class="iecc-row">
+          <div class="name">Elevation</div>
+          <div class="val">N/A</div>
+        </div>
+        <div class="iecc-row">
+          <div class="name">Climate Zone</div>
+          <div class="val">ZONE 2 / MOIST</div>
+        </div>
+        <div class="iecc-row">
+          <div class="name">Wood Frame Wall</div>
+          <div class="val">R-13</div>
+        </div>
+        <div class="iecc-row">
+          <div class="name">Ceiling</div>
+          <div class="val">R-38</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 2: ROOFING REPORT DETAIL ═══ -->
+  <div class="detail-header">
+    <h2>Roofing Report Detail</h2>
+    <div class="addr">303 S Bayview St, Fairhope, AL 36532</div>
+  </div>
+
+  
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-status-badge status-no">
+          <span class="status-icon">&#10007;</span>
+          NO
+        </div>
+        <div class="code-confirm">CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT AN ICE BARRIER (ICE AND WATER SHIELD) IS NOT REQUIRED ON THE EAVES.</div>
+        <div class="code-section-ref">R905.1.2 ICE BARRIERS.</div>
+      </div>
+      <div class="code-body">
+        <p class="code-text">In areas where there has been a history of ice forming along the eaves causing a backup of water as designated in Table R301.2(1), an ice barrier shall be installed for asphalt shingles, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles and wood shakes. The ice barrier shall consist of not fewer than two layers of underlayment cemented together, or a self-adhering polymer-modified bitumen sheet shall be used in place of normal underlayment and extend from the lowest edges of all roof surfaces to a point not less than 24 inches (610 mm) inside the exterior wall line of the building. On roofs with slope equal to or greater than eight units vertical in 12 units horizontal (67-percent slope), the ice barrier shall also be applied not less than 36 inches (914 mm) measured along the roof slope from the eave edge of the building.</p>
+        <p class="code-extra">Detached accessory structures not containing conditioned floor area.</p>
+      </div>
+    </div>
+  
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-status-badge status-yes">
+          <span class="status-icon">&#10003;</span>
+          YES
+        </div>
+        <div class="code-confirm">CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT A DRIP EDGE IS REQUIRED.</div>
+        <div class="code-section-ref">R905.2.8.5 DRIP EDGE.</div>
+      </div>
+      <div class="code-body">
+        <p class="code-text">A drip edge shall be provided at eaves and rake edges of shingle roofs. Adjacent segments of drip edge shall be overlapped not less than 2 inches (51 mm). Drip edges shall extend not less than 1/4 inch (6.4 mm) below the roof sheathing and extend up back onto the roof deck not less than 2 inches (51 mm). Drip edges shall be mechanically fastened to the roof deck at not more than 12 inches (305 mm) o.c. with fasteners as specified in Section R905.2.5. Underlayment shall be installed over the drip edge along the eaves and under the drip edge along rake edges.</p>
+        
+      </div>
+    </div>
+  
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-status-badge status-yes">
+          <span class="status-icon">&#10003;</span>
+          YES
+        </div>
+        <div class="code-confirm">CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT VALLEY LINERS IS REQUIRED.</div>
+        <div class="code-section-ref">R905.2.8.2 VALLEYS.</div>
+      </div>
+      <div class="code-body">
+        <p class="code-text">Valley linings shall be installed in accordance with the manufacturer's instructions before applying shingles. Valley linings of the following types shall be permitted: 1. For open valleys (valley lining exposed) lined with metal, the valley lining shall be not less than 24 inches (610 mm) wide and of any of the corrosion-resistant metals in Table R905.2.8.2. 2. For open valleys, valley lining of two plies of mineral-surfaced roll roofing, complying with ASTM D3909 or ASTM D6380 Class M, shall be permitted. The bottom layer shall be 18 inches (457 mm) and the top layer not less than 36 inches (914 mm) wide. 3. For closed valleys (valley covered with shingles), valley lining of one ply of smooth roll roofing complying with ASTM D6380 and not less than 36 inches wide (914 mm) or valley lining as described in Item 1 or 2 shall be permitted. Self-adhering polymer-modified bitumen underlayment complying with ASTM D1970 shall be permitted in lieu of the lining material.</p>
+        
+      </div>
+    </div>
+  
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-status-badge status-yes">
+          <span class="status-icon">&#10003;</span>
+          YES
+        </div>
+        <div class="code-confirm">CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT AN UNDERLAYMENT IS REQUIRED.</div>
+        <div class="code-section-ref">R905.1.1 UNDERLAYMENT.</div>
+      </div>
+      <div class="code-body">
+        <p class="code-text">Underlayment for asphalt shingles, clay and concrete tile, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles, wood shakes, metal roof panels and photovoltaic shingles shall conform to the applicable standards listed in this chapter. Underlayment materials required to comply with ASTM D226, D1970, D4869 and D6757 shall bear a label indicating compliance to the standard designation and, if applicable, type classification indicated in Table R905.1.1(1). Underlayment shall be applied in accordance with Table R905.1.1(2). Underlayment shall be attached in accordance with Table R905.1.1(3).</p>
+        <p class="code-extra">For roof slopes from two units vertical in 12 units horizontal (2:12), up to four units vertical in 12 units horizontal (4:12), underlayment shall be two layers applied in the following manner: apply a 19-inch strip of underlayment felt parallel to and starting at the eaves. Starting at the eave, apply 36-inch-wide sheets of underlayment, overlapping successive sheets 19 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. For roof slopes of four units vertical in 12 units horizontal (4:12) or greater, underlayment shall be one layer applied in the following manner: underlayment shall be applied shingle fashion, parallel to and starting from the eave and lapped 2 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. End laps shall be 4 inches and shall be offset by 6 feet.</p>
+      </div>
+    </div>
+  
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-status-badge status-no">
+          <span class="status-icon">&#10007;</span>
+          NO
+        </div>
+        <div class="code-confirm">CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT A CRICKET IS NOT REQUIRED UNLESS THE RIDGE SIDE OF CHIMNEY IS GREATER THAN 30 INCHES.</div>
+        <div class="code-section-ref">R1003.20 CHIMNEY CRICKETS.</div>
+      </div>
+      <div class="code-body">
+        <p class="code-text">Chimneys shall be provided with crickets where the dimension parallel to the ridgeline is greater than 30 inches (762 mm) and does not intersect the ridgeline. The intersection of the cricket and the chimney shall be flashed and counterflashed in the same manner as normal roof-chimney intersections. Crickets shall be constructed in compliance with Figure R1003.20 and Table R1003.20.</p>
+        
+      </div>
+    </div>
+
+  <!-- ═══ ENFORCEMENT CONFIRMATION ═══ -->
+  <div class="enforce-block">
+    <div class="code-status-badge status-yes" style="margin-bottom:12px">
+      <span class="status-icon">&#10003;</span> YES
+    </div>
+    <div class="enforce-confirm">
+      CLAIMSCALE HAS CONFIRMED WITH CITY OF FAIRHOPE THAT ALL ROOFING ASSEMBLIES ARE TO BE INSTALLED PER MANUFACTURER SPECIFICATIONS.
+    </div>
+    <div class="enforce-grid">
+      <div class="enforce-card">
+        <h4>R903.1 General.</h4>
+        <p>Roof decks shall be covered with approved roof coverings secured to the building or structure in accordance with the provisions of this chapter. Roof assemblies shall be designed and installed in accordance with this code and the approved manufacturer's instructions such that the roof assembly shall serve to protect the building or structure.</p>
+      </div>
+      <div class="enforce-card">
+        <h4>R904.1 Scope.</h4>
+        <p>The requirements set forth in this section shall apply to the application of roof covering materials specified herein. Roof assemblies shall be applied in accordance with this chapter and the manufacturer's installation instructions. Installation of roof assemblies shall comply with the applicable provisions of Section R905.</p>
+      </div>
+    </div>
+
+    <div class="code-status-badge status-yes" style="margin-top:20px; margin-bottom:12px">
+      <span class="status-icon">&#10003;</span> YES
+    </div>
+    <div class="enforce-confirm">
+      CLAIMSCALE HAS CONFIRMED THAT BUILDING PERMITS FOR THE ABOVE PROPERTY ADDRESS ARE ISSUED AND BUILDING CODES ARE ENFORCED BY CITY OF FAIRHOPE
+    </div>
+    <div class="enforce-grid">
+      <div class="enforce-card">
+        <h4>R104.1 General.</h4>
+        <p>The building official is hereby authorized and directed to enforce the provisions of this code. The building official shall have the authority to render interpretations of this code and to adopt policies and procedures in order to clarify the application of its provisions. Such interpretations, policies and procedures shall be in compliance with the intent and purpose of this code. Such policies and procedures shall not have the effect of waiving requirements specifically provided for in this code.</p>
+      </div>
+      <div class="enforce-card">
+        <h4>R202 Definitions — Roof Assembly.</h4>
+        <p>A system designed to provide weather protection and resistance to design loads. The system consists of a roof covering and roof deck or a single component serving as both the roof covering and the roof deck. A roof assembly includes the roof deck, underlayment and roof covering, and can also include a thermal barrier, ignition barrier, insulation or vapor retarder.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-disc">
+      This report is generated from public building code adoption data, IRC/IECC code sections, and verified jurisdiction adoption records. Building code requirements are confirmed against the 2015 International Residential Code as adopted by City of Fairhope. This report does not replace a professional's independent obligation to verify all applicable codes. The professional performing work should act in accordance with the applicable standard of care, adhere to current methods and standards, and use their own good judgment.
+    </div>
+    <div class="footer-brand">
+      <div class="name">ClaimScale</div>
+      <div class="url">claimscale.ai</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "_source": "Manufacturer technical bulletins — roof deck requirements for asphalt shingle installation",
+  "manufacturers": {
+    "owens_corning": {
+      "name": "Owens Corning",
+      "specs": {
+        "deck_requirements": {
+          "title": "Roof Deck Requirements for Installation of Asphalt Shingles",
+          "source": "Technical Bulletin TB-07, September 20, 2017",
+          "requirements": {
+            "solid_sheathing": {
+              "plywood_min": "3/8-inch minimum, APA rated",
+              "osb_min": "7/16-inch minimum, APA rated",
+              "panel_spacing": "Minimum 1/8-inch and maximum 1/4-inch spacing at all panel edge and end joints"
+            },
+            "spaced_deck_boards": {
+              "width_min": "6 inches minimum",
+              "thickness_min": "3/4-inch minimum",
+              "spacing_max": "1/4-inch maximum between boards"
+            },
+            "general": "All roof deck surfaces must be clean, dry, and free of debris, protrusions, dust and oil prior to installation. Shingles should never be installed directly over insulation board of any type."
+          },
+          "fastener_penetration": "All fasteners must penetrate the deck a minimum of 3/4 inch or completely through if deck is less than 3/4 inch."
+        }
+      }
+    },
+    "gaf": {
+      "name": "GAF",
+      "specs": {
+        "deck_requirements": {
+          "title": "Deck Requirements For Existing Deck Boards",
+          "source": "Technical Point No. 139-07, October 1, 2007",
+          "requirements": {
+            "standard_decks": {
+              "plywood_osb_min": "3/8-inch minimum APA labeled exterior grade plywood or OSB decking",
+              "new_planking": "Nominal 1\" thick (min.) x 6\" wide (max.) wood planking, with max 1/8\" spacing at ends and sides",
+              "existing_planking": "Nominal 1\" thick x 6\" wide, max 3/4\" spacing, with double layer underlayment for lightweight shingles"
+            },
+            "existing_deck_requirements": [
+              "Deck boards must have been in place for a minimum of 5 years",
+              "Must provide a smooth, sound substrate — no warping, shrinkage, or inconsistencies",
+              "No gaps or spaces between deck boards greater than 1/4 inch",
+              "If gaps greater than 1/4 inch, approved deck must be installed over the deck boards",
+              "GAF does not recommend installation over existing spaced or skip sheathing"
+            ],
+            "not_approved": "GAF shingles are not approved for applications directly over any insulation or fiberboard."
+          },
+          "codes_note": "Roof decks must meet local codes. Approval from local building department should be obtained."
+        }
+      }
+    }
+  }
+}

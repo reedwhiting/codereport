@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Code Report — 1541 W Bent Tree Dr, Phoenix, AZ 85085</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+
+  /* ── VARIABLES ── */
+  :root {
+    --font-body: 'Lora', 'Georgia', serif;
+    --font-ui: 'Inter', -apple-system, sans-serif;
+    --color-primary: #111827;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #555;
+    --color-text-muted: #888;
+    --color-required: #1a6b3c;
+    --color-required-bg: #f0f7f3;
+    --color-not-required: #8b1a1a;
+    --color-not-required-bg: #faf5f5;
+    --color-border: #d1d1d1;
+    --color-border-light: #e8e8e8;
+    --color-bg-quote: #f8f8f6;
+    --color-caveat: #7d5614;
+    --color-caveat-bg: #fef9f0;
+  }
+
+  /* ── RESET ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── BASE ── */
+  body {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: #e8e8e8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 850px;
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  /* ── HEADER ── */
+  .hdr {
+    background: var(--color-primary);
+    border-top: 3px solid #3b82f6;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .hdr-brand {
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .hdr-title {
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .hdr-type {
+    color: #9ca3af;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .hdr-date {
+    color: #9ca3af;
+    font-size: 11px;
+    text-align: right;
+  }
+  .hdr-ref {
+    color: #6b7280;
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  /* ── PROPERTY INFO ── */
+  .prop {
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .prop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .prop-label {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 3px;
+  }
+  .prop-value {
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .prop-value-sm {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  /* ── JURISDICTION ── */
+  .jur {
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .jur-name {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  .jur-meta {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+  .jur-meta span {
+    margin-right: 16px;
+  }
+  .jur-codes {
+    display: flex;
+    gap: 32px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+  }
+  .jur-code-item {
+    font-size: 12px;
+    color: #666;
+  }
+  .jur-code-item strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .jur-enforced {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-required);
+    margin-top: 12px;
+  }
+
+  /* ── SUMMARY TABLE ── */
+  .summary {
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .summary-title {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .tbl th {
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: 6px 0;
+    border-top: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .tbl th:last-child {
+    text-align: right;
+  }
+  .tbl td {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+  .tbl td:last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .tbl tr:last-child td {
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .tbl-note {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-top: 1px;
+  }
+
+  .iecc-tbl td:first-child {
+    color: #666;
+  }
+  .iecc-tbl td:last-child {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  /* ── STATUS ── */
+  .st-req {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--color-required);
+    background: var(--color-required-bg);
+    padding: 2px 8px;
+  }
+  .st-not {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: var(--color-not-required);
+    background: var(--color-not-required-bg);
+    padding: 2px 8px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-rule {
+    border-top: 2px solid var(--color-primary);
+    margin: 0;
+  }
+  .sh {
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--color-text);
+    padding: 28px 40px 4px;
+  }
+  .sh-sub {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #666;
+    padding: 0 40px 16px;
+  }
+
+  /* ── CODE BLOCKS ── */
+  .cb {
+    padding: 16px 40px 20px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .cb-ref {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--color-text);
+  }
+  .cb-confirm {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+  }
+  .cb-text {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+    border-left: 2px solid #c5c5c0;
+    padding: 12px 20px;
+    margin: 0;
+    background: var(--color-bg-quote);
+  }
+  .cb-extra {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+    border-left: 2px solid #c5c5c0;
+    padding: 12px 20px;
+    margin-top: 8px;
+    background: var(--color-bg-quote);
+  }
+
+  /* ── MANUFACTURER TABLE ── */
+  .mfr-table {
+    width: calc(100% - 80px);
+    margin: 0 40px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .mfr-table th {
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: 8px 12px;
+    border-top: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .mfr-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+    color: #333;
+    line-height: 1.6;
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .mfr-table tr:last-child td {
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .mfr-label {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  .mfr-notes {
+    padding: 12px 40px 20px;
+    font-size: 12px;
+    color: #333;
+    font-family: var(--font-body);
+  }
+  .mfr-notes-title {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .mfr-notes ul {
+    padding-left: 20px;
+    line-height: 1.8;
+  }
+  .mfr-notes li {
+    margin-bottom: 2px;
+  }
+
+  /* ── AMENDMENTS TABLE ── */
+  .amd-table {
+    width: calc(100% - 80px);
+    margin: 0 40px 20px;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .amd-table th {
+    text-align: left;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: 8px 12px;
+    border-top: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .amd-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .amd-table tr:last-child td {
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .amd-sec {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .amd-title {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 4px;
+  }
+  .amd-text {
+    font-family: var(--font-body);
+    color: #333;
+    line-height: 1.8;
+  }
+  .amd-cat {
+    font-size: 11px;
+    color: #666;
+  }
+
+  /* ── MATCHING LAW ── */
+  .ml-box {
+    margin: 0 40px 24px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-border);
+  }
+  .ml-yes {
+    border-left: 3px solid var(--color-required);
+  }
+  .ml-no {
+    border-left: 3px solid var(--color-not-required);
+  }
+  .ml-unknown {
+    border-left: 3px solid var(--color-text-muted);
+  }
+  .ml-meta {
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .ml-meta td {
+    padding: 3px 0;
+    vertical-align: top;
+  }
+  .ml-meta-label {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: #666;
+    padding-right: 16px;
+    white-space: nowrap;
+  }
+  .ml-summary {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+  }
+  .ml-fulltext {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+  }
+  .ml-ft-label {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 6px;
+  }
+  .ml-fulltext blockquote {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #333;
+    line-height: 1.8;
+    border-left: 2px solid #c5c5c0;
+    padding: 12px 20px;
+    margin: 0;
+    background: var(--color-bg-quote);
+  }
+  .ml-caveat {
+    margin-top: 10px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-caveat);
+    line-height: 1.6;
+    padding: 10px 16px;
+    background: var(--color-caveat-bg);
+    border: 1px solid #e8dfc8;
+  }
+
+  /* ── ENFORCEMENT ── */
+  .enforce {
+    padding: 20px 40px 24px;
+  }
+  .enforce-title {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+  }
+  .enforce-confirm {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+  .enforce-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .enforce-card {
+    padding: 12px 16px;
+    border: 1px solid var(--color-border-light);
+  }
+  .enforce-card h4 {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 4px;
+  }
+  .enforce-card p {
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  .ftr {
+    padding: 24px 40px;
+    border-top: 2px solid var(--color-primary);
+  }
+  .ftr-disc {
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: #999;
+    line-height: 1.7;
+  }
+  .ftr-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+  .ftr-brand-name {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .ftr-brand-url {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: #666;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; }
+    .cb { page-break-inside: avoid; }
+    .ml-box { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div>
+      <div class="hdr-brand">ClaimScale</div>
+      <div class="hdr-title">Building Code Report</div>
+      <div class="hdr-type">Residential &middot; Steep Slope</div>
+    </div>
+    <div style="text-align:right">
+      <div class="hdr-date">March 2, 2026</div>
+      <div class="hdr-ref">CS-BCR-20260302</div>
+    </div>
+  </div>
+
+  <!-- PROPERTY -->
+  <div class="prop">
+    <div class="prop-grid">
+      <div>
+        <div class="prop-label">Property Address</div>
+        <div class="prop-value">1541 W Bent Tree Dr, Phoenix, AZ 85085</div>
+      </div>
+      <div>
+        <div class="prop-label">Elevation</div>
+        <div class="prop-value-sm">1,597 ft</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JURISDICTION -->
+  <div class="jur">
+    <div class="prop-label" style="margin-bottom:6px">Authority Having Jurisdiction</div>
+    <div class="jur-name">City of Phoenix</div>
+    
+    <div class="jur-codes">
+      <div class="jur-code-item"><strong>2018</strong> IRC</div>
+      <div class="jur-code-item"><strong>2018</strong> IECC</div>
+      <div class="jur-code-item">Climate Zone 2 (Dry)</div>
+    </div>
+    <div class="jur-enforced">Code Enforced</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="summary-grid">
+      <div>
+        <div class="summary-title">Roofing Code Requirements</div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td>Ice & Water Shield</td>
+          <td class="st-not">Not Required</td>
+        </tr>
+        <tr>
+          <td>Drip Edge</td>
+          <td class="st-req">Required</td>
+        </tr>
+        <tr>
+          <td>Valley Liner</td>
+          <td class="st-req">Required</td>
+        </tr>
+        <tr>
+          <td>Underlayment</td>
+          <td class="st-req">Required</td>
+        </tr>
+        <tr>
+          <td>Chimney Cricket<span class="tbl-note">Required if ridge dimension > 30 in.</span></td>
+          <td class="st-not">Not Required</td>
+        </tr>
+        <tr>
+          <td>Roof Sheathing</td>
+          <td class="st-req">Required</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="summary-title">Energy Code (2018 IECC)</div>
+        <table class="tbl iecc-tbl">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Elevation</td><td>1,597 ft</td></tr>
+            <tr><td>Climate Zone</td><td>Zone 2 (Dry)</td></tr>
+            <tr><td>Wood Frame Wall</td><td>R-13</td></tr>
+            <tr><td>Ceiling</td><td>R-38</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODE DETAIL -->
+  <div class="section-rule"></div>
+  <h2 class="sh">Code Detail</h2>
+  <p class="sh-sub">Full IRC code text for each requirement as adopted by City of Phoenix.</p>
+
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R905.1.2 &mdash; Ice Barriers</div>
+        <span class="st-not">Not Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that an ice barrier (ice and water shield) is not required on the eaves.</p>
+      <blockquote class="cb-text">In areas where there has been a history of ice forming along the eaves causing a backup of water as designated in Table R301.2(1), an ice barrier shall be installed for asphalt shingles, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles and wood shakes. The ice barrier shall consist of not fewer than two layers of underlayment cemented together, or a self-adhering polymer-modified bitumen sheet shall be used in place of normal underlayment and extend from the lowest edges of all roof surfaces to a point not less than 24 inches (610 mm) inside the exterior wall line of the building. On roofs with slope equal to or greater than eight units vertical in 12 units horizontal (67-percent slope), the ice barrier shall also be applied not less than 36 inches (914 mm) measured along the roof slope from the eave edge of the building.</blockquote>
+      <p class="cb-extra">Detached accessory structures not containing conditioned floor area.</p>
+    </div>
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R905.2.8.5 &mdash; Drip Edge</div>
+        <span class="st-req">Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that a drip edge is required.</p>
+      <blockquote class="cb-text">A drip edge shall be provided at eaves and rake edges of shingle roofs. Adjacent segments of drip edge shall be overlapped not less than 2 inches (51 mm). Drip edges shall extend not less than 1/4 inch (6.4 mm) below the roof sheathing and extend up back onto the roof deck not less than 2 inches (51 mm). Drip edges shall be mechanically fastened to the roof deck at not more than 12 inches (305 mm) o.c. with fasteners as specified in Section R905.2.5. Underlayment shall be installed over the drip edge along the eaves and under the drip edge along rake edges.</blockquote>
+      
+    </div>
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R905.2.8.2 &mdash; Valleys</div>
+        <span class="st-req">Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that valley liners are required.</p>
+      <blockquote class="cb-text">Valley linings shall be installed in accordance with the manufacturer's instructions before applying shingles. Valley linings of the following types shall be permitted: 1. For open valleys (valley lining exposed) lined with metal, the valley lining shall be not less than 24 inches (610 mm) wide and of any of the corrosion-resistant metals in Table R905.2.8.2. 2. For open valleys, valley lining of two plies of mineral-surfaced roll roofing, complying with ASTM D3909 or ASTM D6380 Class M, shall be permitted. The bottom layer shall be 18 inches (457 mm) and the top layer not less than 36 inches (914 mm) wide. 3. For closed valleys (valley covered with shingles), valley lining of one ply of smooth roll roofing complying with ASTM D6380 and not less than 36 inches wide (914 mm) or valley lining as described in Item 1 or 2 shall be permitted. Self-adhering polymer-modified bitumen underlayment complying with ASTM D1970 shall be permitted in lieu of the lining material.</blockquote>
+      
+    </div>
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R905.1.1 &mdash; Underlayment</div>
+        <span class="st-req">Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that an underlayment is required.</p>
+      <blockquote class="cb-text">Underlayment for asphalt shingles, clay and concrete tile, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles, wood shakes, metal roof panels and photovoltaic shingles shall conform to the applicable standards listed in this chapter. Underlayment materials required to comply with ASTM D226, D1970, D4869 and D6757 shall bear a label indicating compliance to the standard designation and, if applicable, type classification indicated in Table R905.1.1(1). Underlayment shall be applied in accordance with Table R905.1.1(2). Underlayment shall be attached in accordance with Table R905.1.1(3).</blockquote>
+      <p class="cb-extra">For roof slopes from two units vertical in 12 units horizontal (2:12), up to four units vertical in 12 units horizontal (4:12), underlayment shall be two layers applied in the following manner: apply a 19-inch strip of underlayment felt parallel to and starting at the eaves. Starting at the eave, apply 36-inch-wide sheets of underlayment, overlapping successive sheets 19 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. For roof slopes of four units vertical in 12 units horizontal (4:12) or greater, underlayment shall be one layer applied in the following manner: underlayment shall be applied shingle fashion, parallel to and starting from the eave and lapped 2 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. End laps shall be 4 inches and shall be offset by 6 feet.</p>
+    </div>
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R1003.20 &mdash; Chimney Crickets</div>
+        <span class="st-not">Not Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that a chimney cricket is not required unless chimney ridge dimension exceeds 30 inches.</p>
+      <blockquote class="cb-text">Chimneys shall be provided with crickets where the dimension parallel to the ridgeline is greater than 30 inches (762 mm) and does not intersect the ridgeline. The intersection of the cricket and the chimney shall be flashed and counterflashed in the same manner as normal roof-chimney intersections. Crickets shall be constructed in compliance with Figure R1003.20 and Table R1003.20.</blockquote>
+      
+    </div>
+  
+    <div class="cb">
+      <div class="cb-head">
+        <div class="cb-ref">R803.2.1 &mdash; Roof Sheathing (Wood Structural Panels)</div>
+        <span class="st-req">Required</span>
+      </div>
+      <p class="cb-confirm">Confirmed with City of Phoenix that roof sheathing requirements are required.</p>
+      <blockquote class="cb-text">Wood structural panel roof sheathing shall conform to the requirements of Table R503.2.1.1(1) or APA E30. Wood structural panel roof sheathing shall be bonded by exterior or exposure 1 adhesives. Roof sheathing attachment to wood roof framing shall comply with Table R602.3(1). For roof sheathing 3/8 of an inch to 1 inch thick, the minimum fastening is 8d common nails installed 6 inches on center at supported panel edges and 12 inches on center at intermediate supports. Panels shall be installed with minimum 1/8 inch spacing at panel edge and end joints.</blockquote>
+      
+    </div>
+
+  
+  <div class="section-rule"></div>
+  <h2 class="sh">Manufacturer Deck Requirements</h2>
+  <p class="sh-sub">Roof sheathing and substrate specifications from major shingle manufacturers.</p>
+
+  <table class="mfr-table">
+    <thead>
+      <tr>
+        <th>Specification</th>
+        <th>Owens Corning</th>
+        <th>GAF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mfr-label">Source</td>
+        <td>Technical Bulletin TB-07, September 20, 2017</td>
+        <td>Technical Point No. 139-07, October 1, 2007</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">Plywood Minimum</td>
+        <td>3/8-inch minimum, APA rated</td>
+        <td>3/8-inch minimum APA labeled exterior grade plywood or OSB decking</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">OSB Minimum</td>
+        <td>7/16-inch minimum, APA rated</td>
+        <td>3/8-inch minimum APA labeled exterior grade plywood or OSB decking</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">Panel Spacing</td>
+        <td>Minimum 1/8-inch and maximum 1/4-inch spacing at all panel edge and end joints</td>
+        <td>Max 1/8" at ends and sides (new planking)</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">Spaced Boards</td>
+        <td>6 inches minimum width, 3/4-inch minimum thick, 1/4-inch maximum between boards gap</td>
+        <td>Nominal 1" thick x 6" wide, max 3/4" spacing, with double layer underlayment for lightweight shingles</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">Fastener Penetration</td>
+        <td colspan="2">All fasteners must penetrate the deck a minimum of 3/4 inch or completely through if deck is less than 3/4 inch.</td>
+      </tr>
+      <tr>
+        <td class="mfr-label">Not Approved</td>
+        <td>Shingles over insulation board of any type</td>
+        <td>GAF shingles are not approved for applications directly over any insulation or fiberboard.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="mfr-notes">
+    <p class="mfr-notes-title">GAF Existing Deck Requirements:</p>
+    <ul><li>Deck boards must have been in place for a minimum of 5 years</li><li>Must provide a smooth, sound substrate — no warping, shrinkage, or inconsistencies</li><li>No gaps or spaces between deck boards greater than 1/4 inch</li><li>If gaps greater than 1/4 inch, approved deck must be installed over the deck boards</li><li>GAF does not recommend installation over existing spaced or skip sheathing</li></ul>
+  </div>
+
+  
+
+  
+  <div class="section-rule"></div>
+  <h2 class="sh">State Matching Requirements &mdash; AZ</h2>
+  <div class="ml-box ml-no">
+    <table class="ml-meta">
+      <tr><td class="ml-meta-label">Status</td><td><span class="st-not">No Matching Statute</span></td></tr>
+    </table>
+    <p class="ml-summary">Arizona has no specific matching statute. Policy language and standard claims practices control.</p>
+    
+  </div>
+
+  <!-- ENFORCEMENT -->
+  <div class="section-rule"></div>
+  <div class="enforce">
+    <div class="enforce-title">Enforcement Confirmation</div>
+    <div class="enforce-confirm">
+      All roofing assemblies are to be installed per manufacturer specifications. Building permits are issued and codes are enforced by City of Phoenix.
+    </div>
+    <div class="enforce-grid">
+      <div class="enforce-card">
+        <h4>R903.1 &mdash; General</h4>
+        <p>Roof decks shall be covered with approved roof coverings secured to the building or structure in accordance with the provisions of this chapter. Roof assemblies shall be designed and installed in accordance with this code and the approved manufacturer's instructions such that the roof assembly shall serve to protect the building or structure.</p>
+      </div>
+      <div class="enforce-card">
+        <h4>R904.1 &mdash; Scope</h4>
+        <p>The requirements set forth in this section shall apply to the application of roof covering materials specified herein. Roof assemblies shall be applied in accordance with this chapter and the manufacturer's installation instructions. Installation of roof assemblies shall comply with the applicable provisions of Section R905.</p>
+      </div>
+      <div class="enforce-card">
+        <h4>R104.1 &mdash; General</h4>
+        <p>The building official is hereby authorized and directed to enforce the provisions of this code. The building official shall have the authority to render interpretations of this code and to adopt policies and procedures in order to clarify the application of its provisions. Such interpretations, policies and procedures shall be in compliance with the intent and purpose of this code. Such policies and procedures shall not have the effect of waiving requirements specifically provided for in this code.</p>
+      </div>
+      <div class="enforce-card">
+        <h4>R202 &mdash; Roof Assembly</h4>
+        <p>A system designed to provide weather protection and resistance to design loads. The system consists of a roof covering and roof deck or a single component serving as both the roof covering and the roof deck.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ftr">
+    <div class="ftr-disc">
+      This report is generated from public building code adoption data, IRC/IECC code sections, manufacturer technical bulletins, state statutes, and verified jurisdiction adoption records. Building code requirements are confirmed against the 2018 International Residential Code as adopted by City of Phoenix. This report does not replace a professional's independent obligation to verify all applicable codes and exercise their own judgment.
+    </div>
+    <div class="ftr-brand">
+      <div class="ftr-brand-name">ClaimScale</div>
+      <div class="ftr-brand-url">claimscale.ai</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

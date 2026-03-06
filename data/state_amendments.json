@@ -1,0 +1,50 @@
+{
+  "_source": "State-specific building code amendments that go beyond base IRC. Add new states by adding entries to this file — no code changes needed.",
+  "FL": {
+    "state_code_name": "Florida Building Code (FBC) \u2014 8th Edition (2023)",
+    "base_code": "Based on 2021 IRC with Florida-specific amendments",
+    "amendments": [
+      {
+        "section": "R905.2.6.1",
+        "title": "Wind Classification of Asphalt Shingles",
+        "text": "Asphalt shingles shall comply with ASTM D3161, TAS 107, or ASTM D7158 and shall be classified in accordance with Table R905.2.6.1 based on the ultimate design wind speed as determined from Figure R301.2(4).",
+        "applies_when": "always",
+        "category": "wind_resistance"
+      },
+      {
+        "section": "R905.1.1.1",
+        "title": "Underlayment Fastening in High Wind",
+        "text": "Metal caps are required where the ultimate design wind speed, Vult, equals or exceeds 170 mph.",
+        "applies_when": "wind_speed >= 170",
+        "category": "wind_resistance"
+      },
+      {
+        "section": "R905.2.8.5",
+        "title": "Enhanced Drip Edge Fastening",
+        "text": "Where the Vasd is 110 mph or greater or the mean roof height exceeds 33 feet, drip edges shall be mechanically fastened a maximum of 4 inches on center.",
+        "applies_when": "wind_speed >= 110",
+        "category": "wind_resistance"
+      },
+      {
+        "section": "R802.11.1",
+        "title": "Roof Uplift Resistance \u2014 Hurricane Clips",
+        "text": "Roof assemblies shall have uplift resistance in accordance with Sections R802.11.1.1 and R802.11.1.2. Connections must provide a continuous load path from roof assembly to foundation. Hurricane clips or straps must provide minimum 500 pounds of uplift resistance. A 2:1 wind resistance safety margin is required.",
+        "applies_when": "always",
+        "category": "hurricane"
+      }
+    ]
+  },
+  "TX": {
+    "state_code_name": "Texas Residential Construction Standards",
+    "base_code": "Based on 2015 IRC with Texas amendments",
+    "amendments": [
+      {
+        "section": "R905.1.1",
+        "title": "Underlayment in Wind Design Areas",
+        "text": "In areas where wind design is required per Section R301.2.1.1, underlayment for asphalt shingles shall comply with enhanced requirements. Two layers of underlayment are required in windborne debris regions.",
+        "applies_when": "county in windstorm_counties",
+        "category": "wind_resistance"
+      }
+    ]
+  }
+}

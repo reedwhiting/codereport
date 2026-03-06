@@ -1,0 +1,56 @@
+{
+  "_source": "IRC (International Residential Code) — sections referenced in roofing code reports",
+  "_notes": "Text is consistent across 2012-2024 IRC editions with minor wording changes. These are the 2018 editions as baseline.",
+  "sections": {
+    "R905.1.2": {
+      "title": "Ice Barriers",
+      "text": "In areas where there has been a history of ice forming along the eaves causing a backup of water as designated in Table R301.2(1), an ice barrier shall be installed for asphalt shingles, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles and wood shakes. The ice barrier shall consist of not fewer than two layers of underlayment cemented together, or a self-adhering polymer-modified bitumen sheet shall be used in place of normal underlayment and extend from the lowest edges of all roof surfaces to a point not less than 24 inches (610 mm) inside the exterior wall line of the building. On roofs with slope equal to or greater than eight units vertical in 12 units horizontal (67-percent slope), the ice barrier shall also be applied not less than 36 inches (914 mm) measured along the roof slope from the eave edge of the building.",
+      "exception": "Detached accessory structures not containing conditioned floor area."
+    },
+    "R905.2.8.5": {
+      "title": "Drip Edge",
+      "text": "A drip edge shall be provided at eaves and rake edges of shingle roofs. Adjacent segments of drip edge shall be overlapped not less than 2 inches (51 mm). Drip edges shall extend not less than 1/4 inch (6.4 mm) below the roof sheathing and extend up back onto the roof deck not less than 2 inches (51 mm). Drip edges shall be mechanically fastened to the roof deck at not more than 12 inches (305 mm) o.c. with fasteners as specified in Section R905.2.5. Underlayment shall be installed over the drip edge along the eaves and under the drip edge along rake edges."
+    },
+    "R905.2.8.2": {
+      "title": "Valleys",
+      "text": "Valley linings shall be installed in accordance with the manufacturer's instructions before applying shingles. Valley linings of the following types shall be permitted: 1. For open valleys (valley lining exposed) lined with metal, the valley lining shall be not less than 24 inches (610 mm) wide and of any of the corrosion-resistant metals in Table R905.2.8.2. 2. For open valleys, valley lining of two plies of mineral-surfaced roll roofing, complying with ASTM D3909 or ASTM D6380 Class M, shall be permitted. The bottom layer shall be 18 inches (457 mm) and the top layer not less than 36 inches (914 mm) wide. 3. For closed valleys (valley covered with shingles), valley lining of one ply of smooth roll roofing complying with ASTM D6380 and not less than 36 inches wide (914 mm) or valley lining as described in Item 1 or 2 shall be permitted. Self-adhering polymer-modified bitumen underlayment complying with ASTM D1970 shall be permitted in lieu of the lining material."
+    },
+    "R905.1.1": {
+      "title": "Underlayment",
+      "text": "Underlayment for asphalt shingles, clay and concrete tile, metal roof shingles, mineral-surfaced roll roofing, slate and slate-type shingles, wood shingles, wood shakes, metal roof panels and photovoltaic shingles shall conform to the applicable standards listed in this chapter. Underlayment materials required to comply with ASTM D226, D1970, D4869 and D6757 shall bear a label indicating compliance to the standard designation and, if applicable, type classification indicated in Table R905.1.1(1). Underlayment shall be applied in accordance with Table R905.1.1(2). Underlayment shall be attached in accordance with Table R905.1.1(3).",
+      "application": "For roof slopes from two units vertical in 12 units horizontal (2:12), up to four units vertical in 12 units horizontal (4:12), underlayment shall be two layers applied in the following manner: apply a 19-inch strip of underlayment felt parallel to and starting at the eaves. Starting at the eave, apply 36-inch-wide sheets of underlayment, overlapping successive sheets 19 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. For roof slopes of four units vertical in 12 units horizontal (4:12) or greater, underlayment shall be one layer applied in the following manner: underlayment shall be applied shingle fashion, parallel to and starting from the eave and lapped 2 inches. Distortions in the underlayment shall not interfere with the ability of the shingles to seal. End laps shall be 4 inches and shall be offset by 6 feet."
+    },
+    "R1003.20": {
+      "title": "Chimney Crickets",
+      "text": "Chimneys shall be provided with crickets where the dimension parallel to the ridgeline is greater than 30 inches (762 mm) and does not intersect the ridgeline. The intersection of the cricket and the chimney shall be flashed and counterflashed in the same manner as normal roof-chimney intersections. Crickets shall be constructed in compliance with Figure R1003.20 and Table R1003.20."
+    },
+    "R104.1": {
+      "title": "General",
+      "text": "The building official is hereby authorized and directed to enforce the provisions of this code. The building official shall have the authority to render interpretations of this code and to adopt policies and procedures in order to clarify the application of its provisions. Such interpretations, policies and procedures shall be in compliance with the intent and purpose of this code. Such policies and procedures shall not have the effect of waiving requirements specifically provided for in this code."
+    },
+    "R903.1": {
+      "title": "General",
+      "text": "Roof decks shall be covered with approved roof coverings secured to the building or structure in accordance with the provisions of this chapter. Roof assemblies shall be designed and installed in accordance with this code and the approved manufacturer's instructions such that the roof assembly shall serve to protect the building or structure."
+    },
+    "R904.1": {
+      "title": "Scope",
+      "text": "The requirements set forth in this section shall apply to the application of roof covering materials specified herein. Roof assemblies shall be applied in accordance with this chapter and the manufacturer's installation instructions. Installation of roof assemblies shall comply with the applicable provisions of Section R905."
+    },
+    "R905.2.2": {
+      "title": "Slope",
+      "text": "Asphalt shingles shall be used only on roof slopes of two units vertical in 12 units horizontal (2:12) or greater. For roof slopes from two units vertical in 12 units horizontal (2:12) up to four units vertical in 12 units horizontal (4:12), double underlayment application is required in accordance with Section R905.1.1."
+    },
+    "R905.2.5": {
+      "title": "Fasteners",
+      "text": "Fasteners for asphalt shingles shall be galvanized steel, stainless steel, aluminum or copper roofing nails, minimum 12-gage [0.105 inch (3 mm)] shank with a minimum 3/8-inch-diameter (9.5 mm) head, complying with ASTM F 1667, of a length to penetrate through the roofing materials and not less than 3/4 inch (19.1 mm) into the roof sheathing. Where the roof sheathing is less than 3/4 inch (19.1 mm) thick, the fasteners shall penetrate through the sheathing."
+    },
+    "R905.2.6": {
+      "title": "Attachment",
+      "text": "Asphalt shingles shall have the minimum number of fasteners required by the manufacturer's approved installation instructions, but not less than four fasteners per strip shingle or two fasteners per individual shingle. Where the roof slope exceeds 21 units vertical in 12 units horizontal (21:12, 175 percent slope), shingles shall be installed as required by the manufacturer's installation instructions."
+    },
+    "R803.2.1": {
+      "title": "Roof Sheathing (Wood Structural Panels)",
+      "text": "Wood structural panel roof sheathing shall conform to the requirements of Table R503.2.1.1(1) or APA E30. Wood structural panel roof sheathing shall be bonded by exterior or exposure 1 adhesives. Roof sheathing attachment to wood roof framing shall comply with Table R602.3(1). For roof sheathing 3/8 of an inch to 1 inch thick, the minimum fastening is 8d common nails installed 6 inches on center at supported panel edges and 12 inches on center at intermediate supports. Panels shall be installed with minimum 1/8 inch spacing at panel edge and end joints."
+    }
+  }
+}

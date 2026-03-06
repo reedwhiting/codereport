@@ -1,0 +1,96 @@
+{
+  "_source": "State matching law statutes — property insurance claim settlement practices",
+  "_naic_model": "NAIC Model Regulation MDL-902 (1997) Section 9: For RCV policies, insurers must 'replace items in the area so as to conform to a reasonably uniform appearance' when replacements don't match in quality, color, or size. States that have adopted this model regulation apply it; others do not.",
+  "states": {
+    "FL": {
+      "has_matching_law": true,
+      "statute_ref": "F.S. \u00a7626.9744",
+      "title": "Claim Settlement Practices Relating to Property Insurance",
+      "summary": "When a loss requires replacement of items and the replaced items do not match in quality, color, or size, the insurer shall make reasonable repairs or replacement of items in adjoining areas.",
+      "full_text": "When a loss requires replacement of items and the replaced items do not match in quality, color, or size, the insurer shall make reasonable repairs or replacement of items in adjoining areas. In determining the extent of the repairs or replacement of items in adjoining areas, the insurer may consider the cost of repairing or replacing the undamaged portions of the property, the degree of uniformity that can be achieved without such cost, the remaining useful life of the undamaged portion, and other relevant factors.",
+      "caveat": "Unless otherwise provided by the policy \u2014 policy language can override this statute.",
+      "effective_date": "2004"
+    },
+    "CO": {
+      "has_matching_law": true,
+      "statute_ref": "3 CCR 702-5, Regulation 5-1-14",
+      "title": "Unfair Property/Casualty Claims Settlement Practices",
+      "summary": "Insurance company must pay to match new materials with existing roof as it was prior to the covered event, or if matching is not possible, pay for replacement of the entire surface.",
+      "full_text": "When a loss requires replacement of items and the replaced items do not match in quality, color, or size, the insurer shall replace items in the area to result in a reasonably uniform appearance.",
+      "caveat": null,
+      "effective_date": null
+    },
+    "OH": {
+      "has_matching_law": true,
+      "statute_ref": "O.A.C. \u00a73901-1-54(I)",
+      "title": "Unfair Property/Casualty Claims Settlement Practices",
+      "summary": "When replacement doesn't match quality, color, or size, the insurer shall replace as much as needed for a reasonably comparable appearance.",
+      "full_text": "When a loss requires replacement of items and the replaced items do not match in quality, color, or size, the insurer shall replace items in the area so as to result in a reasonably comparable appearance.",
+      "caveat": null,
+      "effective_date": null
+    },
+    "KY": {
+      "has_matching_law": true,
+      "statute_ref": "906 Ky. Admin. Regs. \u00a712:095 \u00a79(b)",
+      "title": "Unfair Claims Settlement Practices",
+      "summary": "Must replace items in the area to achieve a uniform appearance if replacements don't match in quality, color, or size.",
+      "full_text": "When a loss requires replacement of items and the replaced items do not reasonably match in quality, color or size, the insurer shall replace items in the adjoining areas to achieve a uniform and reasonably comparable appearance.",
+      "caveat": null,
+      "effective_date": null
+    },
+    "TX": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "Texas has no matching statute. Court decisions do not support policyholder demands to replace undamaged property to match. Policy language controls.",
+      "full_text": null,
+      "caveat": "Some policies may include matching provisions. Always check the specific policy language.",
+      "effective_date": null
+    },
+    "OK": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "Oklahoma has no specific matching statute. Standard unfair claims settlement practices (36 O.S. \u00a71250.5) and policy language control.",
+      "full_text": null,
+      "caveat": null,
+      "effective_date": null
+    },
+    "MN": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "Minnesota has no general matching statute. Match coverage depends on the replacement cost language in the specific policy.",
+      "full_text": null,
+      "caveat": null,
+      "effective_date": null
+    },
+    "AZ": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "Arizona has no specific matching statute. Policy language and standard claims practices control.",
+      "full_text": null,
+      "caveat": null,
+      "effective_date": null
+    },
+    "AL": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "Alabama has no matching statute. Courts have limited insurer obligation to property actually damaged.",
+      "full_text": null,
+      "caveat": null,
+      "effective_date": null
+    },
+    "NC": {
+      "has_matching_law": false,
+      "statute_ref": null,
+      "title": null,
+      "summary": "North Carolina has no specific matching statute. Policy language controls.",
+      "full_text": null,
+      "caveat": null,
+      "effective_date": null
+    }
+  }
+}

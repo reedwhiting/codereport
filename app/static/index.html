@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimScale — Building Code Lookup</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+
+  :root {
+    --font-body: 'Lora', 'Georgia', serif;
+    --font-ui: 'Inter', -apple-system, sans-serif;
+    --color-primary: #111827;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #555;
+    --color-text-muted: #888;
+    --color-required: #1a6b3c;
+    --color-required-bg: #f0f7f3;
+    --color-not-required: #8b1a1a;
+    --color-not-required-bg: #faf5f5;
+    --color-border: #d1d1d1;
+    --color-border-light: #e8e8e8;
+    --color-accent: #3b82f6;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: #f3f3f0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LANDING ── */
+  .landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: min-height 0.5s ease, padding 0.3s ease;
+  }
+  .landing.collapsed {
+    min-height: auto;
+    padding: 0;
+  }
+
+  .landing-inner {
+    text-align: center;
+    max-width: 640px;
+    width: 100%;
+    padding: 0 24px;
+    transition: all 0.4s ease;
+  }
+  .landing.collapsed .landing-inner { padding-top: 0; }
+
+  .brand {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-family: var(--font-ui);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .landing.collapsed .brand,
+  .landing.collapsed .hero-title,
+  .landing.collapsed .hero-sub { display: none; }
+
+  /* ── SEARCH BAR ── */
+  .search-bar {
+    background: #fff;
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .search-bar:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+  }
+  .landing.collapsed .search-bar {
+    max-width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  .search-icon {
+    padding: 14px 0 14px 18px;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+  .landing.collapsed .search-icon { color: #6b7280; }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    padding: 14px 12px;
+    background: transparent;
+    color: var(--color-text);
+  }
+  .search-input::placeholder { color: #aaa; }
+  .landing.collapsed .search-input {
+    color: #fff;
+    font-size: 13px;
+    padding: 12px 12px;
+  }
+  .landing.collapsed .search-input::placeholder { color: #6b7280; }
+
+  .search-btn {
+    border: none;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: #1f2937; }
+  .search-btn:disabled { background: #6b7280; cursor: not-allowed; }
+  .landing.collapsed .search-btn {
+    padding: 12px 24px;
+    background: var(--color-accent);
+  }
+  .landing.collapsed .search-btn:hover { background: #2563eb; }
+
+  .search-hint {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-top: 12px;
+  }
+  .landing.collapsed .search-hint { display: none; }
+
+  /* ── LOADING ── */
+  .loading-overlay {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+  }
+  .loading-overlay.visible { display: flex; }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--color-border-light);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .loading-step {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  /* ── ERROR ── */
+  .error-box {
+    display: none;
+    max-width: 600px;
+    margin: 32px auto;
+    padding: 20px 24px;
+    background: var(--color-not-required-bg);
+    border-left: 3px solid var(--color-not-required);
+  }
+  .error-box.visible { display: block; }
+  .error-title {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-not-required);
+    margin-bottom: 4px;
+  }
+  .error-detail {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ── REPORT WRAPPER ── */
+  .report-container {
+    display: none;
+  }
+  .report-container.visible { display: block; }
+
+  /* ── ACTION BAR ── */
+  .action-bar {
+    max-width: 850px;
+    margin: 16px auto 0;
+    padding: 0 40px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .action-btn {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .action-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-text);
+  }
+
+  /* ── REPORT IFRAME ── */
+  .report-frame {
+    width: 100%;
+    border: none;
+    max-width: 850px;
+    margin: 0 auto;
+    display: block;
+    background: #fff;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-title { font-size: 24px; }
+    .action-bar { padding: 0 20px; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; }
+    .landing, .action-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING / SEARCH -->
+<div class="landing" id="landing">
+  <div class="landing-inner">
+    <div class="brand">ClaimScale</div>
+    <h1 class="hero-title">Building Code Lookup</h1>
+    <p class="hero-sub">Enter any US property address. Get jurisdiction, adopted codes, energy requirements, matching laws, and state amendments — instantly.</p>
+
+    <form class="search-bar" id="searchForm" autocomplete="off">
+      <div class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <input type="text" class="search-input" id="addressInput" placeholder="e.g. 4007 Alberta Dr, Rochester, MN 55906" required>
+      <button type="submit" class="search-btn" id="searchBtn">Look Up</button>
+    </form>
+    <p class="search-hint">Full address with city, state, and zip for best results</p>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div>
+    <div class="spinner"></div>
+    <div class="loading-text">Looking up building codes</div>
+    <div class="loading-step" id="loadingStep">Geocoding address...</div>
+  </div>
+</div>
+
+<!-- ERROR -->
+<div class="error-box" id="errorBox">
+  <div class="error-title">Lookup Failed</div>
+  <div class="error-detail" id="errorDetail"></div>
+</div>
+
+<!-- REPORT -->
+<div class="report-container" id="reportContainer">
+  <div class="action-bar">
+    <button class="action-btn" onclick="window.print()">Print / PDF</button>
+    <button class="action-btn" onclick="newSearch()">New Search</button>
+  </div>
+  <iframe class="report-frame" id="reportFrame"></iframe>
+</div>
+
+<script>
+const form = document.getElementById('searchForm');
+const input = document.getElementById('addressInput');
+const btn = document.getElementById('searchBtn');
+const landing = document.getElementById('landing');
+const loading = document.getElementById('loading');
+const loadingStep = document.getElementById('loadingStep');
+const errorBox = document.getElementById('errorBox');
+const errorDetail = document.getElementById('errorDetail');
+const reportContainer = document.getElementById('reportContainer');
+const reportFrame = document.getElementById('reportFrame');
+
+const STEPS = [
+  'Geocoding address...',
+  'Resolving jurisdiction...',
+  'Determining code requirements...',
+  'Fetching elevation & tax data...',
+  'Generating report...',
+];
+
+let stepInterval;
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const address = input.value.trim();
+  if (!address) return;
+
+  // Reset
+  errorBox.classList.remove('visible');
+  reportContainer.classList.remove('visible');
+
+  // Loading
+  loading.classList.add('visible');
+  btn.disabled = true;
+  btn.textContent = 'Looking up...';
+  let stepIdx = 0;
+  loadingStep.textContent = STEPS[0];
+  stepInterval = setInterval(() => {
+    stepIdx++;
+    if (stepIdx < STEPS.length) loadingStep.textContent = STEPS[stepIdx];
+  }, 1200);
+
+  try {
+    const resp = await fetch('/api/v1/report', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ address }),
+    });
+
+    clearInterval(stepInterval);
+
+    if (!resp.ok) {
+      let msg = `HTTP ${resp.status}`;
+      try {
+        const err = await resp.json();
+        msg = err.detail || msg;
+      } catch (_) {
+        msg = await resp.text() || msg;
+      }
+      throw new Error(msg);
+    }
+
+    const html = await resp.text();
+
+    // Collapse landing, show report
+    landing.classList.add('collapsed');
+    loading.classList.remove('visible');
+    reportContainer.classList.add('visible');
+
+    // Write full report HTML into iframe
+    reportFrame.srcdoc = html;
+
+    // Auto-resize iframe to fit content
+    reportFrame.onload = () => {
+      try {
+        const h = reportFrame.contentDocument.documentElement.scrollHeight;
+        reportFrame.style.height = h + 'px';
+      } catch (_) {
+        reportFrame.style.height = '2000px';
+      }
+    };
+
+    setTimeout(() => {
+      reportContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+
+  } catch (err) {
+    clearInterval(stepInterval);
+    loading.classList.remove('visible');
+    errorDetail.textContent = err.message;
+    errorBox.classList.add('visible');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Look Up';
+  }
+});
+
+function newSearch() {
+  landing.classList.remove('collapsed');
+  reportContainer.classList.remove('visible');
+  reportFrame.srcdoc = '';
+  errorBox.classList.remove('visible');
+  input.value = '';
+  input.focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
